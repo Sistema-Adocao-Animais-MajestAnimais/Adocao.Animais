@@ -1,177 +1,177 @@
-﻿<h1 align="center">ðŸ¾ MajestAnimais</h1>
+<h1 align="center">🐾 MajestAnimais</h1>
 
 <p align="center">
-  <strong>Plataforma Web de AdoÃ§Ã£o e ConexÃ£o entre Pessoas e ONGs de adoÃ§Ã£o de Animais</strong>
+  <strong>Plataforma Web de Adoção e Conexão entre Pessoas e ONGs de adoção de Animais</strong>
 </p>
 
 <p align="center">
-  O MajestAnimais Ã© uma plataforma web desenvolvida para facilitar o processo de adoÃ§Ã£o responsÃ¡vel de animais, aproximando pessoas interessadas em adotar de instituiÃ§Ãµes de proteÃ§Ã£o animal (ONGs).
+  O MajestAnimais é uma plataforma web desenvolvida para facilitar o processo de adoção responsável de animais, aproximando pessoas interessadas em adotar de instituições de proteção animal (ONGs).
 </p>
 
 --- 
 
-##  Ãndice
+##  Índice
 
 * [Sobre o Projeto](#sobre-o-projeto)
 * [Objetivo](#objetivo)
 * [Status do Projeto](#status-do-projeto)
 * [Funcionalidades](#funcionalidades)
-* [DemonstraÃ§Ã£o da AplicaÃ§Ã£o](#demonstraÃ§Ã£o-da-aplicaÃ§Ã£o)
+* [Demonstração da Aplicação](#demonstração-da-aplicação)
 * [Tecnologias Utilizadas](#tecnologias-utilizadas)
-* [PrÃ©-requisitos](#prÃ©-requisitos)
-* [InstalaÃ§Ã£o e ConfiguraÃ§Ã£o](#instalaÃ§Ã£o-e-configuraÃ§Ã£o)
+* [Pré-requisitos](#pré-requisitos)
+* [Instalação e Configuração](#instalação-e-configuração)
 * [Estrutura do Projeto](#estrutura-do-projeto)
 * [Pessoas Contribuidoras](#pessoas-contribuidoras)
-* [ConclusÃ£o](#conclusÃ£o)
+* [Conclusão](#conclusão)
 
 ---
 
 ##  Sobre o Projeto
 
-O MajestAnimais Ã© um sistema web voltado Ã  adoÃ§Ã£o de animais, desenvolvido com o propÃ³sito de facilitar a comunicaÃ§Ã£o entre pessoas interessadas em adotar e instituiÃ§Ãµes responsÃ¡veis pelo acolhimento e cuidado desses animais.
+O MajestAnimais é um sistema web voltado à adoção de animais, desenvolvido com o propósito de facilitar a comunicação entre pessoas interessadas em adotar e instituições responsáveis pelo acolhimento e cuidado desses animais.
 
-A plataforma permite que os usuÃ¡rios visualizem animais disponÃ­veis para adoÃ§Ã£o, conheÃ§am as instituiÃ§Ãµes cadastradas e estabeleÃ§am contato para obter informaÃ§Ãµes sobre o processo de adoÃ§Ã£o.
+A plataforma permite que os usuários visualizem animais disponíveis para adoção, conheçam as instituições cadastradas e estabeleçam contato para obter informações sobre o processo de adoção.
 
-AlÃ©m disso, o sistema oferece funcionalidades de gerenciamento para as instituiÃ§Ãµes, permitindo a divulgaÃ§Ã£o dos animais e a organizaÃ§Ã£o das solicitaÃ§Ãµes de visitas.
+Além disso, o sistema oferece funcionalidades de gerenciamento para as instituições, permitindo a divulgação dos animais e a organização das solicitações de visitas.
 
 
 ---
 
 ##  Objetivo
 
-O principal objetivo do **MajestAnimais** Ã© promover a adoÃ§Ã£o responsÃ¡vel, utilizando a tecnologia como ferramenta para aproximar animais que precisam de um lar de pessoas dispostas a oferecer cuidado e proteÃ§Ã£o.
+O principal objetivo do **MajestAnimais** é promover a adoção responsável, utilizando a tecnologia como ferramenta para aproximar animais que precisam de um lar de pessoas dispostas a oferecer cuidado e proteção.
 
-A proposta tambÃ©m busca facilitar a divulgaÃ§Ã£o do trabalho das instituiÃ§Ãµes e melhorar a comunicaÃ§Ã£o entre ONGs e possÃ­veis adotantes.
+A proposta também busca facilitar a divulgação do trabalho das instituições e melhorar a comunicação entre ONGs e possíveis adotantes.
 
 ---
 
 ##  Status do Projeto
 
-**Status:** Etapa de finalizaÃ§Ã£o e documentaÃ§Ã£o.
+**Status:** Etapa de finalização e documentação.
 
-O projeto encontra-se em sua etapa final, com desenvolvimento das funcionalidades, aplicaÃ§Ã£o e finalizaÃ§Ã£o da documentaÃ§Ã£o tÃ©cnica.
+O projeto encontra-se em sua etapa final, com desenvolvimento das funcionalidades, aplicação e finalização da documentação técnica.
 
 ---
 
 ##  Funcionalidades
 
-O MajestAnimais reÃºne funcionalidades destinadas aos usuÃ¡rios e com instituiÃ§Ãµes de proteÃ§Ã£o animal.
+O MajestAnimais reúne funcionalidades destinadas aos usuários e com instituições de proteção animal.
 
-###  Gerenciamento de UsuÃ¡rios
+###  Gerenciamento de Usuários
 
-- Cadastro de usuÃ¡rios.
-- AutenticaÃ§Ã£o e login.
-- Acesso ao perfil do usuÃ¡rio.
+- Cadastro de usuários.
+- Autenticação e login.
+- Acesso ao perfil do usuário.
 
 ###  Gerenciamento de Animais
 
 - Cadastro de animais.
-- EdiÃ§Ã£o e exclusÃ£o de animais cadastrados.
-- VisualizaÃ§Ã£o dos animais disponÃ­veis para adoÃ§Ã£o.
-- Consulta Ã s informaÃ§Ãµes e caracterÃ­sticas dos animais.
-- AtualizaÃ§Ã£o da situaÃ§Ã£o do animal.
+- Edição e exclusão de animais cadastrados.
+- Visualização dos animais disponíveis para adoção.
+- Consulta às informações e características dos animais.
+- Atualização da situação do animal.
 
-###  InstituiÃ§Ãµes de ProteÃ§Ã£o Animal
+###  Instituições de Proteção Animal
 
-- Cadastro de instituiÃ§Ãµes.
-- Consulta Ã s instituiÃ§Ãµes cadastradas.
-- Pesquisa de instituiÃ§Ãµes por nome e cidade.
-- VisualizaÃ§Ã£o do perfil das instituiÃ§Ãµes.
+- Cadastro de instituições.
+- Consulta às instituições cadastradas.
+- Pesquisa de instituições por nome e cidade.
+- Visualização do perfil das instituições.
 
 ###  Agendamento de Visitas
 
-- SolicitaÃ§Ã£o de visitas para conhecer os animais.
-- SeleÃ§Ã£o de data e horÃ¡rio.
-- OrganizaÃ§Ã£o dos agendamentos.
+- Solicitação de visitas para conhecer os animais.
+- Seleção de data e horário.
+- Organização dos agendamentos.
 
-###  ComunicaÃ§Ã£o
+###  Comunicação
 
-- Sistema de mensagens entre usuÃ¡rios e instituiÃ§Ãµes.
-- Conversas relacionadas ao processo de adoÃ§Ã£o.
+- Sistema de mensagens entre usuários e instituições.
+- Conversas relacionadas ao processo de adoção.
 
-###  NotificaÃ§Ãµes
+###  Notificações
 
-- NotificaÃ§Ãµes sobre atividades e atualizaÃ§Ãµes do sistema.
-- Acompanhamento de informaÃ§Ãµes importantes para os usuÃ¡rios.
+- Notificações sobre atividades e atualizações do sistema.
+- Acompanhamento de informações importantes para os usuários.
 
 ---
 
 
-##  DemonstraÃ§Ã£o da AplicaÃ§Ã£o
+##  Demonstração da Aplicação
 
-Nesta seÃ§Ã£o serÃ£o apresentadas capturas de tela das principais interfaces do MajestAnimais, demonstrando a organizaÃ§Ã£o visual e o funcionamento das funcionalidades desenvolvidas.
+Nesta seção serão apresentadas capturas de tela das principais interfaces do MajestAnimais, demonstrando a organização visual e o funcionamento das funcionalidades desenvolvidas.
 
-- PÃ¡gina inicial.
-![PÃ¡gina principal do sistema](prints/pagina-principal.png)
+- Página inicial.
+![Página principal do sistema](prints/pagina-principal.png)
 
 - Tela de login.
-![PÃ¡gina de login do sistema](prints/login.png)
+![Página de login do sistema](prints/login.png)
   
-- Cadastro de usuÃ¡rio.
-![PÃ¡gina do cadastro do usuÃ¡rio no sistema](prints/cadastro_usuario.png)
+- Cadastro de usuário.
+![Página do cadastro do usuário no sistema](prints/cadastro_usuario.png)
 
 - Cadastro de ONGs.
-![PÃ¡gina do cadastro de ONGs no sistema](prints/cadastro_instituicao.png)
+![Página do cadastro de ONGs no sistema](prints/cadastro_instituicao.png)
 
 - Pesquisa de animais.
-![PÃ¡gina de pesquisa de animais no sistema](prints/pesquisa_pets.png)
+![Página de pesquisa de animais no sistema](prints/pesquisa_pets.png)
   
-- Pesquisa de instituiÃ§Ãµes.
-![PÃ¡gina de pesquisa de ONGs no sistema](prints/pesquisa_instituicoes.png)
+- Pesquisa de instituições.
+![Página de pesquisa de ONGs no sistema](prints/pesquisa_instituicoes.png)
 
 - Perfil do animal.
-![PÃ¡gina de perfil do animal no sistema](prints/perfil-animal_3.png)
+![Página de perfil do animal no sistema](prints/perfil-animal_3.png)
 
-- Perfil da instituiÃ§Ã£o.
-![PÃ¡gina de perfil da ONG no sistema](prints/perfil_ong_4.png)
+- Perfil da instituição.
+![Página de perfil da ONG no sistema](prints/perfil_ong_4.png)
 
 - Agendamento de visitas.
-![PÃ¡gina de agendamento de visita](prints/agendar-visita_3.png)
+![Página de agendamento de visita](prints/agendar-visita_3.png)
 
-- VisualizaÃ§Ã£o de agendamentos.
-![PÃ¡gina de visualizar os agendamentos de visita](prints/agendamentos.png)
+- Visualização de agendamentos.
+![Página de visualizar os agendamentos de visita](prints/agendamentos.png)
 
-- Perfil do usuÃ¡rio.
-![PÃ¡gina de perfil do usuÃ¡rio no sistema](prints/perfil_usuario.png)
+- Perfil do usuário.
+![Página de perfil do usuário no sistema](prints/perfil_usuario.png)
 
 - Sistema de mensagens.
-![PÃ¡gina de mensagem](prints/mensagens__ong=4.png)
+![Página de mensagem](prints/mensagens__ong=4.png)
 
-- NotificaÃ§Ãµes.
-![PÃ¡gina de notificaÃ§Ãµes](prints/notificacoes.png)
+- Notificações.
+![Página de notificações](prints/notificacoes.png)
 ---
 
 ##  Tecnologias Utilizadas
 
 As tecnologias utilizadas no desenvolvimento do MajestAnimais foram:
 
-- **Python:** linguagem de programaÃ§Ã£o utilizada no desenvolvimento da aplicaÃ§Ã£o.
-- **Django:** framework responsÃ¡vel pela estrutura e funcionamento do sistema.
-- **HTML5:** estruturaÃ§Ã£o das pÃ¡ginas.
-- **CSS3:** estilizaÃ§Ã£o e organizaÃ§Ã£o visual da interface.
-- **SQLite:** banco de dados utilizado no armazenamento das informaÃ§Ãµes.
-- **JavaScript:** utilizado nas interaÃ§Ãµes da interface, quando aplicÃ¡vel.
-- **Git:** controle de versÃµes do projeto.
-- **GitHub:** hospedagem do cÃ³digo-fonte e organizaÃ§Ã£o do desenvolvimento.
+- **Python:** linguagem de programação utilizada no desenvolvimento da aplicação.
+- **Django:** framework responsável pela estrutura e funcionamento do sistema.
+- **HTML5:** estruturação das páginas.
+- **CSS3:** estilização e organização visual da interface.
+- **SQLite:** banco de dados utilizado no armazenamento das informações.
+- **JavaScript:** utilizado nas interações da interface, quando aplicável.
+- **Git:** controle de versões do projeto.
+- **GitHub:** hospedagem do código-fonte e organização do desenvolvimento.
 
 ---
 
-##  PrÃ©-requisitos
+##  Pré-requisitos
 
-Para executar o projeto localmente, Ã© necessÃ¡rio possuir:
+Para executar o projeto localmente, é necessário possuir:
 
 - Python 3.11 ou superior.
 - Git instalado.
-- Visual Studio Code ou outro editor de cÃ³digo.
+- Visual Studio Code ou outro editor de código.
 - Navegador web.
 - Terminal ou PowerShell.
 
 ---
-##  InstalaÃ§Ã£o e ConfiguraÃ§Ã£o
+##  Instalação e Configuração
 
-Siga as etapas abaixo para obter e configurar o projeto em sua mÃ¡quina.
+Siga as etapas abaixo para obter e configurar o projeto em sua máquina.
 
-### 1. Clonar o repositÃ³rio
+### 1. Clonar o repositório
 
 Abra o terminal e execute:
 
@@ -180,22 +180,22 @@ git clone https://github.com/Sistema-Adocao-Animais-MajestAnimais/Adocao.Animais
 
 ---
 
-##  PrÃ©-requisitos
+##  Pré-requisitos
 
-Para executar o projeto localmente, Ã© necessÃ¡rio possuir:
+Para executar o projeto localmente, é necessário possuir:
 
 - Python 3.11 ou superior.
 - Git instalado.
-- Visual Studio Code ou outro editor de cÃ³digo.
+- Visual Studio Code ou outro editor de código.
 - Navegador web.
 - Terminal ou PowerShell.
 
 ---
-##  InstalaÃ§Ã£o e ConfiguraÃ§Ã£o
+##  Instalação e Configuração
 
-Siga as etapas abaixo para obter e configurar o projeto em sua mÃ¡quina.
+Siga as etapas abaixo para obter e configurar o projeto em sua máquina.
 
-### 1. Clonar o repositÃ³rio
+### 1. Clonar o repositório
 
 Abra o terminal e execute o comando:
 
@@ -223,7 +223,7 @@ No Windows, utilizando PowerShell:
 .\venv\Scripts\Activate.ps1
 ```
 
-### 5. Instalar as dependÃªncias
+### 5. Instalar as dependências
 
 ```bash
 pip install django pillow
@@ -232,17 +232,17 @@ pip install django pillow
 
 ##  Como Executar o Projeto
 
-ApÃ³s concluir a instalaÃ§Ã£o e a configuraÃ§Ã£o, siga os passos abaixo para executar a aplicaÃ§Ã£o.
+Após concluir a instalação e a configuração, siga os passos abaixo para executar a aplicação.
 
-### 1. Aplicar as migraÃ§Ãµes do banco de dados
+### 1. Aplicar as migrações do banco de dados
 
 ```bash
 python manage.py migrate
 ```
 
-### 2. Criar um superusuÃ¡rio (opcional)
+### 2. Criar um superusuário (opcional)
 
-Para acessar a Ã¡rea administrativa do Django, execute:
+Para acessar a área administrativa do Django, execute:
 
 ```bash
 python manage.py createsuperuser
@@ -254,95 +254,95 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
-### 4. Acessar a aplicaÃ§Ã£o
+### 4. Acessar a aplicação
 
-Abra o navegador e acesse o endereÃ§o:
+Abra o navegador e acesse o endereço:
 
 http://127.0.0.1:8000/
 
-A aplicaÃ§Ã£o estarÃ¡ disponÃ­vel localmente para utilizaÃ§Ã£o.
+A aplicação estará disponível localmente para utilização.
 
 ---
 
 ##  Estrutura do Projeto
 
-A organizaÃ§Ã£o principal do projeto segue a estrutura de uma aplicaÃ§Ã£o Django:
+A organização principal do projeto segue a estrutura de uma aplicação Django:
 
 ```text
 Adocao.Animais/
-â”‚
-â”œâ”€â”€ agendamentos/
-â”‚   â”œâ”€â”€ migrations/
-â”‚   â”œâ”€â”€ static/
-â”‚   â”œâ”€â”€ templates/
-â”‚   â”œâ”€â”€ __init__.py
-â”‚   â”œâ”€â”€ admin.py
-â”‚   â”œâ”€â”€ apps.py
-â”‚   â”œâ”€â”€ forms.py
-â”‚   â”œâ”€â”€ models.py
-â”‚   â”œâ”€â”€ tests.py
-â”‚   â”œâ”€â”€ urls.py
-â”‚   â””â”€â”€ views.py
-â”‚
-â”œâ”€â”€ configuracao/
-â”‚   â”œâ”€â”€ __init__.py
-â”‚   â”œâ”€â”€ asgi.py
-â”‚   â”œâ”€â”€ settings.py
-â”‚   â”œâ”€â”€ urls.py
-â”‚   â””â”€â”€ wsgi.py
-â”‚
-â”œâ”€â”€ consultas/
-â”‚   â”œâ”€â”€ migrations/
-â”‚   â”œâ”€â”€ static/
-â”‚   â”œâ”€â”€ templates/
-â”‚   â”œâ”€â”€ __init__.py
-â”‚   â”œâ”€â”€ admin.py
-â”‚   â”œâ”€â”€ apps.py
-â”‚   â”œâ”€â”€ models.py
-â”‚   â”œâ”€â”€ tests.py
-â”‚   â”œâ”€â”€ urls.py
-â”‚   â””â”€â”€ views.py
-â”‚
-â”œâ”€â”€ core/
-â”‚   â”œâ”€â”€ migrations/
-â”‚   â”œâ”€â”€ static/
-â”‚   â”œâ”€â”€ templates/
-â”‚   â”œâ”€â”€ __init__.py
-â”‚   â”œâ”€â”€ admin.py
-â”‚   â”œâ”€â”€ apps.py
-â”‚   â”œâ”€â”€ forms.py
-â”‚   â”œâ”€â”€ models.py
-â”‚   â”œâ”€â”€ tests.py
-â”‚   â”œâ”€â”€ urls.py
-â”‚   â””â”€â”€ views.py
-â”‚
-â”œâ”€â”€ usuarios/
-â”‚   â”œâ”€â”€ migrations/
-â”‚   â”œâ”€â”€ static/
-â”‚   â”œâ”€â”€ templates/
-â”‚   â”œâ”€â”€ __init__.py
-â”‚   â”œâ”€â”€ admin.py
-â”‚   â”œâ”€â”€ apps.py
-â”‚   â”œâ”€â”€ forms.py
-â”‚   â”œâ”€â”€ models.py
-â”‚   â”œâ”€â”€ tests.py
-â”‚   â”œâ”€â”€ urls.py
-â”‚   â””â”€â”€ views.py
-â”‚
-â”œâ”€â”€ media/
-â”‚
-â”œâ”€â”€ prints/
-â”‚
-â”œâ”€â”€ static/
-â”‚
-â”œâ”€â”€ templates/
-â”‚
-â”œâ”€â”€ .gitignore
-â”œâ”€â”€ db.sqlite3
-â”œâ”€â”€ interacoes.js
-â”œâ”€â”€ manage.py
-â”œâ”€â”€ README.md
-â””â”€â”€ requirements.txt
+│
+├── agendamentos/
+│   ├── migrations/
+│   ├── static/
+│   ├── templates/
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── forms.py
+│   ├── models.py
+│   ├── tests.py
+│   ├── urls.py
+│   └── views.py
+│
+├── configuracao/
+│   ├── __init__.py
+│   ├── asgi.py
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+│
+├── consultas/
+│   ├── migrations/
+│   ├── static/
+│   ├── templates/
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── models.py
+│   ├── tests.py
+│   ├── urls.py
+│   └── views.py
+│
+├── core/
+│   ├── migrations/
+│   ├── static/
+│   ├── templates/
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── forms.py
+│   ├── models.py
+│   ├── tests.py
+│   ├── urls.py
+│   └── views.py
+│
+├── usuarios/
+│   ├── migrations/
+│   ├── static/
+│   ├── templates/
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── forms.py
+│   ├── models.py
+│   ├── tests.py
+│   ├── urls.py
+│   └── views.py
+│
+├── media/
+│
+├── prints/
+│
+├── static/
+│
+├── templates/
+│
+├── .gitignore
+├── db.sqlite3
+├── interacoes.js
+├── manage.py
+├── README.md
+└── requirements.txt
 ```
 
 
@@ -350,7 +350,7 @@ Adocao.Animais/
 
 ##  Pessoas Contribuidoras
 
-O MajestAnimais foi desenvolvido de forma colaborativa, com a participaÃ§Ã£o dos integrantes responsÃ¡veis pelo planejamento, desenvolvimento, implementaÃ§Ã£o das funcionalidades e documentaÃ§Ã£o do sistema.
+O MajestAnimais foi desenvolvido de forma colaborativa, com a participação dos integrantes responsáveis pelo planejamento, desenvolvimento, implementação das funcionalidades e documentação do sistema.
 
 **Integrantes:**
 
@@ -359,13 +359,12 @@ O MajestAnimais foi desenvolvido de forma colaborativa, com a participaÃ§Ã£o
 
 ---
 
-##  ConclusÃ£o
+##  Conclusão
 
-O MajestAnimais representa a aplicaÃ§Ã£o dos conhecimentos adquiridos durante o desenvolvimento de sistemas web, integrando programaÃ§Ã£o, banco de dados, desenvolvimento de interfaces e controle de versÃµes.
+O MajestAnimais representa a aplicação dos conhecimentos adquiridos durante o desenvolvimento de sistemas web, integrando programação, banco de dados, desenvolvimento de interfaces e controle de versões.
 
-Mais do que uma aplicaÃ§Ã£o tecnolÃ³gica, o projeto busca contribuir para a divulgaÃ§Ã£o da adoÃ§Ã£o responsÃ¡vel e facilitar a conexÃ£o entre pessoas e instituiÃ§Ãµes de proteÃ§Ã£o animal.
+Mais do que uma aplicação tecnológica, o projeto busca contribuir para a divulgação da adoção responsável e facilitar a conexão entre pessoas e instituições de proteção animal.
 
 <p align="center">
-  <strong>MajestAnimais â€” Conectando animais a novos lares! ðŸ¾</strong>
+  <strong>MajestAnimais — Conectando animais a novos lares! 🐾</strong>
 </p>
-
