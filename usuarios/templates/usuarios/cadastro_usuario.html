@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Criar conta | MajestAnimais{% endblock %}
+{% block body_class %}cadastro-page{% endblock %}
+
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'usuarios/css/cadastro_usuario.css' %}">
+{% endblock %}
+{% block sidebar %}{% endblock %}
+{% block content %}
+
+<section class="cadastro-layout">
+    <div class="cadastro-card">
+
+        <header class="cadastro-header">
+            <a href="{% url 'login' %}"
+               class="cadastro-voltar"
+               aria-label="Voltar para o login">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 12H5"></path>
+                    <path d="m12 19-7-7 7-7"></path>
+                </svg>
+            </a>
+
+            <h1>Criar conta</h1>
+
+            <p>Cadastre-se para começar a adotar!</p>
+        </header>
+
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="cadastro-mensagem">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+
+        <form id="cadastro-form"
+              class="cadastro-form"
+              method="post"
+              action="{% url 'cadastro_usuario' %}"
+              novalidate>
+
+            {% csrf_token %}
+
+            <div class="cadastro-campo">
+                <label for="nome">Nome completo</label>
+                <div class="cadastro-input-wrap">
+                    <svg class="cadastro-icone" viewBox="0 0 24 24"
+                         aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 21v-2a8 8 0 0 1 16 0v2"></path>
+                    </svg>
+                    <input type="text"
+                           id="nome"
+                           name="nome"
+                           placeholder="Digite seu nome completo"
+                           value="{{ form.nome.value|default:'' }}"
+                           autocomplete="name"
+                           minlength="3"
+                           maxlength="150">
+                </div>
+                <div class="campo-erro">
+                    {{ form.nome.errors }}
+                </div>
+            </div>
+
+            <div class="cadastro-campo">
+                <label for="cpf">CPF</label>
+                <div class="cadastro-input-wrap">
+                    <svg class="cadastro-icone" viewBox="0 0 24 24"
+                         aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                        <path d="M7 9h4M7 13h2M15 9h2M14 13h3M7 17h10"></path>
+                    </svg>
+                    <input type="text"
+                           id="cpf"
+                           name="cpf"
+                           value="{{ form.cpf.value|default:'' }}"
+                           placeholder="Digite seu CPF"
+                           inputmode="numeric"
+                           autocomplete="off"
+                           maxlength="14">
+                </div>
+                <div class="campo-erro" id="cpf-erro" aria-live="polite">
+                    {{ form.cpf.errors }}
+                </div>
+            </div>
+
+            <div class="cadastro-campo">
+                <label for="email">E-mail</label>
+                <div class="cadastro-input-wrap">
+                    <svg class="cadastro-icone" viewBox="0 0 24 24"
+                         aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                        <path d="m4 7 8 6 8-6"></path>
+                    </svg>
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           value="{{ form.email.value|default:'' }}"
+                           placeholder="Digite seu e-mail"
+                           autocomplete="email"
+                           maxlength="254">
+                </div>
+                <div class="campo-erro">
+                    {{ form.email.errors }}
+                </div>
+            </div>
+
+            <div class="cadastro-campo">
+                <label for="senha">Senha</label>
+                <div class="cadastro-input-wrap">
+                    <svg class="cadastro-icone" viewBox="0 0 24 24"
+                         aria-hidden="true">
+                        <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+                        <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                    </svg>
+                    <input type="password"
+                           id="senha"
+                           name="senha"
+                           placeholder="Digite sua senha"
+                           autocomplete="new-password"
+                           minlength="8">
+
+                    <button type="button"
+                            class="cadastro-ver-senha"
+                            data-password="senha"
+                            aria-label="Mostrar senha"
+                            aria-pressed="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+                <small class="campo-ajuda">Use pelo menos 8 caracteres.</small>
+                <div class="campo-erro">
+                    {{ form.senha.errors }}
+                </div>
+            </div>
+
+            <div class="cadastro-campo">
+                <label for="confirmar-senha">Confirmar senha</label>
+                <div class="cadastro-input-wrap">
+                    <svg class="cadastro-icone" viewBox="0 0 24 24"
+                         aria-hidden="true">
+                        <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+                        <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                    </svg>
+                    <input type="password"
+                           id="confirmar-senha"
+                           name="confirmar_senha"
+                           placeholder="Confirme sua senha"
+                           autocomplete="new-password"
+                           minlength="8">
+
+                    <button type="button"
+                            class="cadastro-ver-senha"
+                            data-password="confirmar-senha"
+                            aria-label="Mostrar confirmação de senha"
+                            aria-pressed="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+                <div class="campo-erro" id="senha-erro" aria-live="polite">
+                    {{ form.confirmar_senha.errors }}
+                </div>
+            </div>
+
+            <p class="cadastro-mensagem"
+               id="cadastro-mensagem"
+               role="status"
+               aria-live="polite"></p>
+
+            {% if form.non_field_errors %}
+                {% for erro in form.non_field_errors %}
+                    <p class="cadastro-mensagem">{{ erro }}</p>
+                {% endfor %}
+            {% endif %}
+            <button type="submit" class="btn-primary cadastro-submit">
+                Cadastrar
+            </button>
+        </form>
+
+
+
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'usuarios/js/cadastro.js' %}" defer></script>
+{% endblock %}

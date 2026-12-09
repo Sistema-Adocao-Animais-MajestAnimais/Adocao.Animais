@@ -1,0 +1,283 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Mensagens | MajestAnimais{% endblock %}
+
+{% block body_class %}messages-page{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'agendamentos/css/mensagens.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="messages-container">
+
+
+    <section class="messages-heading">
+        <div>
+            <span class="messages-eyebrow">COMUNICAÇÃO</span>
+            <h1>Mensagens</h1>
+            <p>Converse com ONGs e acompanhe suas conversas.</p>
+        </div>
+
+        <div class="messages-total" aria-live="polite">
+            <span class="total-indicator"></span>
+            <span id="conversation-total">3 conversas</span>
+        </div>
+    </section>
+
+
+    <section class="messages-workspace">
+
+
+        <aside class="conversations-panel"
+               aria-label="Lista de conversas">
+
+            <div class="conversations-header">
+                <div>
+                    <h2>Suas conversas</h2>
+                    <p>Suas mensagens recentes</p>
+                </div>
+
+                <span class="conversations-count" id="unread-total">2 novas</span>
+            </div>
+
+    
+            <form class="conversation-search" role="search"
+                  onsubmit="return false;">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m16 16 4 4"></path>
+                </svg>
+
+                <label class="sr-only" for="conversation-filter">
+                    Buscar conversas
+                </label>
+
+                <input
+                    type="search"
+                    id="conversation-filter"
+                    placeholder="Buscar conversas..."
+                    autocomplete="off"
+                >
+
+                <button type="button"
+                        id="clear-search"
+                        class="clear-search"
+                        aria-label="Limpar pesquisa"
+                        hidden>
+                    &times;
+                </button>
+            </form>
+
+        
+            <div class="conversation-filters"
+                 aria-label="Filtrar conversas">
+                <a class="filter-button voltar" href="{% url 'pagina_principal' %}" aria-label="Voltar para a página inicial" title="Voltar">←</a>
+
+                <button type="button"
+                        class="filter-button active"
+                        data-filter="all"
+                        aria-pressed="true">
+                    Todas
+                </button>
+
+                <button type="button"
+                        class="filter-button"
+                        data-filter="unread"
+                        aria-pressed="false">
+                    Não lidas
+                </button>
+            </div>
+
+ 
+            <div class="conversation-list" id="conversation-list">
+
+       
+                {% for conversa in conversas %}
+
+                    <button type="button"
+                            class="conversation-item"
+                            data-conversation="{{ conversa.id }}"
+                            data-instituicao="{{ conversa.instituicao.id }}"
+                            data-name="{{ conversa.instituicao.nome }}"
+                            data-unread="false"
+                            aria-pressed="false">
+
+                        <span class="conversation-avatar">
+                            🐾
+                        </span>
+
+                        <span class="conversation-details">
+
+                            <span class="conversation-topline">
+                                <strong>{{ conversa.instituicao.nome }}</strong>
+                            </span>
+
+                            <span class="conversation-preview">
+                                Clique para abrir a conversa
+                            </span>
+
+                        </span>
+
+                    </button>
+
+                {% empty %}
+
+                    <p>Nenhuma conversa encontrada.</p>
+
+                {% endfor %}
+
+              
+                <div class="no-conversations" id="no-conversations" hidden>
+                    <span aria-hidden="true">🔎</span>
+                    <strong>Nenhuma conversa encontrada</strong>
+                    <p>Tente pesquisar outro nome ou alterar o filtro.</p>
+                </div>
+
+            </div>
+        </aside>
+
+   
+        <section class="chat-panel"
+                 aria-label="Conversa selecionada">
+
+        
+            <header class="chat-header">
+
+                <div class="chat-contact">
+
+                    <button type="button"
+                            class="mobile-back-button"
+                            id="mobile-back"
+                            aria-label="Voltar às conversas">
+                        &larr;
+                    </button>
+
+                    <span class="chat-avatar" id="chat-avatar">
+                        <img
+                            src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=120&q=80"
+                            alt=""
+                        >
+                    </span>
+
+                    <div class="chat-contact-info">
+                        <h2 id="chat-name">Patinhas Felizes</h2>
+
+                        <p>
+                            <span class="status-dot"></span>
+                            Conversa com a instituição
+                        </p>
+                    </div>
+                </div>
+
+                <button type="button"
+                        class="chat-options-button"
+                        aria-label="Informações da conversa"
+                        title="Informações da conversa">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="5" cy="12" r="1"></circle>
+                        <circle cx="12" cy="12" r="1"></circle>
+                        <circle cx="19" cy="12" r="1"></circle>
+                    </svg>
+                </button>
+            </header>
+
+       
+            <div class="chat-messages"
+                 id="chat-messages"
+                 aria-live="polite"
+                 aria-label="Mensagens da conversa">
+
+                <div class="chat-date-divider">
+                    <span>Hoje</span>
+                </div>
+
+                <article class="message received">
+                    <div class="message-bubble">
+                        <p>Olá! Tudo bem? 🐾</p>
+                        <time datetime="2026-10-18T10:20">10:20</time>
+                    </div>
+                </article>
+
+                <article class="message received">
+                    <div class="message-bubble">
+                        <p>Temos alguns filhotes disponíveis para adoção. Você gostaria de conhecê-los?</p>
+                        <time datetime="2026-10-18T10:24">10:24</time>
+                    </div>
+                </article>
+
+                <article class="message sent">
+                    <div class="message-bubble">
+                        <p>Olá! Gostaria, sim. Poderiam me enviar mais informações?</p>
+                        <time datetime="2026-10-18T10:26">10:26</time>
+                        <span class="message-status" aria-label="Enviada">✓✓</span>
+                    </div>
+                </article>
+
+            </div>
+
+       
+            <div class="chat-notice">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 11v5"></path>
+                    <path d="M12 7h.01"></path>
+                </svg>
+
+                <p>
+                    Mantenha a comunicação respeitosa e combine os detalhes
+                    da adoção diretamente com a instituição.
+                </p>
+            </div>
+
+            
+            <form class="message-composer" id="message-form">
+
+                <label class="sr-only" for="message-input">
+                    Digite sua mensagem
+                </label>
+
+                <textarea
+                    id="message-input"
+                    name="message"
+                    rows="1"
+                    maxlength="2000"
+                    placeholder="Escreva sua mensagem..."
+                    required
+                ></textarea>
+
+                <button type="submit"
+                        class="send-button"
+                        aria-label="Enviar mensagem"
+                        title="Enviar mensagem">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M22 2 11 13"></path>
+                        <path d="m22 2-7 20-4-9-9-4Z"></path>
+                    </svg>
+                </button>
+
+            </form>
+
+            <p class="composer-caption">
+                Pressione Enter para enviar · Shift + Enter para pular linha
+            </p>
+
+        </section>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block footer %}
+    {{ block.super }}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'agendamentos/js/mensagens.js' %}" defer></script>
+{% endblock %}

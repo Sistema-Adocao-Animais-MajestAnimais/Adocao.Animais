@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Pesquisa de ONGs | MajestAnimais{% endblock %}
+
+{% block body_class %}search-page ngo-search-page{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'consultas/css/pesquisa_instituicoes.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="search-page-shell" aria-labelledby="search-title">
+
+    <!-- Cabeçalho da página -->
+    <header class="search-heading">
+        <div>
+            <span class="search-eyebrow">QUEM CUIDA DELES</span>
+
+            <h1 id="search-title">Pesquisa de ONGs</h1>
+
+            <p>
+                Conheça instituições que acolhem animais
+                e promovem a adoção responsável.
+            </p>
+        </div>
+
+        <span class="paw-decoration" aria-hidden="true">💚</span>
+    </header>
+
+    <!-- Painel de pesquisa -->
+    <div class="search-panel">
+
+        <div class="search-toolbar">
+
+            <a class="back-link"
+               href="{% url 'pagina_principal' %}"
+               aria-label="Voltar para a página inicial"
+               title="Voltar">
+                ←
+            </a>
+
+            <form class="search-input-wrap"
+                  method="get"
+                  action="{% url 'pesquisa_instituicoes' %}"
+                  role="search">
+
+                <label for="ngo-search" class="sr-only">
+                    Pesquisar instituições
+                </label>
+
+                <span class="search-icon" aria-hidden="true">⌕</span>
+
+                <input
+                    id="ngo-search"
+                    name="q"
+                    type="search"
+                    value="{{ termo|default:'' }}"
+                    placeholder="Pesquisar por nome ou localização..."
+                    autocomplete="off"
+                >
+
+                <button
+                    id="ngo-clear"
+                    class="clear-search"
+                    type="button"
+                    aria-label="Limpar pesquisa"
+                    title="Limpar pesquisa">
+                    ×
+                </button>
+
+                <button type="submit" aria-label="Pesquisar instituições">
+                    Pesquisar
+                </button>
+
+            </form>
+        </div>
+
+        <!-- Navegação entre pesquisas -->
+        <nav class="search-tabs" aria-label="Tipo de pesquisa">
+
+            <a class="search-tab"
+               href="{% url 'pesquisa_pets' %}">
+                Animais
+            </a>
+
+            <a class="search-tab is-active"
+               href="{% url 'pesquisa_instituicoes' %}"
+               aria-current="page">
+                ONGs
+            </a>
+
+        </nav>
+
+        <!-- Cabeçalho dos resultados -->
+        <div class="results-heading">
+
+            <div>
+                <h2>Instituições encontradas</h2>
+
+                <span class="results-count" id="ngo-count">
+                    {{ instituicoes|length }}
+                    resultado{{ instituicoes|length|pluralize }}
+                </span>
+            </div>
+
+            <span class="results-caption">
+                A rede de cuidado e proteção
+            </span>
+
+        </div>
+
+        <!-- Lista de instituições -->
+        <div class="results-grid ngo-results-grid" id="ngo-results">
+
+            {% for instituicao in instituicoes %}
+
+                <a class="result-card ngo-card"
+                   href="{% url 'perfil_ong' ong_id=instituicao.id %}"
+                   aria-label="Ver perfil da instituição {{ instituicao.nome }}">
+
+                    <div class="ngo-avatar" aria-hidden="true">
+                        {% if instituicao.logo %}
+                            <img src="{{ instituicao.logo.url }}"
+                                 alt="">
+                        {% else %}
+                            🐾
+                        {% endif %}
+                    </div>
+
+                    <div class="result-info">
+
+                        <h3>{{ instituicao.nome }}</h3>
+
+                        {% if instituicao.verificada %}
+                            <span class="verified">
+                                ✓ Instituição verificada
+                            </span>
+                        {% endif %}
+
+                        <p class="result-organization">
+                            {% if instituicao.descricao %}
+                                {{ instituicao.descricao|truncatewords:20 }}
+                            {% else %}
+                                Instituição de proteção e adoção de animais.
+                            {% endif %}
+                        </p>
+
+                        {% if instituicao.cidade or instituicao.estado %}
+                            <p class="result-location">
+                                {{ instituicao.cidade }}
+                                {% if instituicao.estado %}
+                                    / {{ instituicao.estado }}
+                                {% endif %}
+                            </p>
+                        {% endif %}
+
+                    </div>
+
+                    <span class="result-arrow" aria-hidden="true">
+                        ›
+                    </span>
+
+                </a>
+
+            {% empty %}
+
+                <p class="empty-results">
+                    Nenhuma instituição cadastrada no momento.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Mensagem exibida pela pesquisa em JavaScript -->
+        <p class="empty-results"
+           id="ngo-empty"
+           role="status"
+           aria-live="polite"
+           hidden>
+            Nenhuma ONG encontrada.
+            Tente outro nome ou localização.
+        </p>
+
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'consultas/js/pesquisa_instituicoes.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Painel principal | MajestAnimais{% endblock %}
+
+{% block body_class %}painel-principal-page{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/principal.css' %}">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="painel-main">
+
+    <div class="painel-topline">
+        <div class="painel-breadcrumb">
+            <a href="{% url 'pagina_principal' %}">Início</a>
+        </div>
+    </div>
+
+    <!-- Apresentação e pesquisa -->
+    <section class="painel-welcome">
+
+        <div class="painel-welcome-copy">
+            <span class="painel-eyebrow">BEM-VINDA À COMUNIDADE</span>
+
+            <h1>
+                Um lar cheio de amor
+                <span>começa aqui.</span>
+            </h1>
+
+            <p>
+                Encontre seu novo melhor amigo e transforme uma vida para sempre.
+            </p>
+        </div>
+
+
+    </section>
+
+    <!-- Banner de adoção -->
+    <section class="painel-hero" aria-label="Adoção responsável">
+
+        <div class="painel-hero-overlay"></div>
+
+        <div class="painel-hero-content">
+            <span class="painel-hero-label">ADOÇÃO RESPONSÁVEL</span>
+
+            <h2>
+                Adote um amigo<br>
+                para toda a vida!
+            </h2>
+
+            <p>Amor verdadeiro não se compra. Se adota.</p>
+
+            <a
+                class="painel-hero-button"
+                href="{% url 'pesquisa_pets' %}"
+            >
+                Encontrar meu amigo <span>→</span>
+            </a>
+        </div>
+
+        <div class="painel-hero-note">
+            <span>♥</span> Uma adoção muda tudo
+        </div>
+
+    </section>
+
+    <!-- Animais disponíveis -->
+    <section class="painel-pets" id="animais-disponiveis">
+
+        <div class="painel-section-heading">
+
+            <div>
+                <span class="painel-eyebrow">
+                    SEU PRÓXIMO MELHOR AMIGO
+                </span>
+
+                <div class="painel-title-line">
+                    <h2>Animais disponíveis</h2>
+
+                    <span class="painel-count" id="painel-pet-count">
+                        {{ pets|length }}
+                        amigo{{ pets|length|pluralize }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="painel-section-actions">
+
+                <a
+                    href="{% url 'pesquisa_pets' %}"
+                    class="painel-view-all"
+                >
+                    Ver todos <span>→</span>
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="painel-pet-grid" id="painel-pet-grid">
+
+            {% for pet in pets %}
+
+                <article
+                    class="painel-pet-card"
+                    data-kind="{{ pet.especie }}"
+                    data-name="{{ pet.nome }}"
+                    data-search="{{ pet.nome }} {{ pet.raca }} {{ pet.caracteristicas }} {{ pet.instituicao.nome }} {{ pet.instituicao.cidade }}"
+                >
+
+                    <div class="painel-pet-photo">
+
+                        {% if pet.imagem %}
+                            <img
+                                src="{{ pet.imagem.url }}"
+                                alt="Foto de {{ pet.nome }}"
+                                loading="lazy"
+                            >
+                        {% else %}
+                            <img
+                                src="{% static 'core/img/pet-placeholder.png' %}"
+                                alt="Animal sem foto cadastrada"
+                                loading="lazy"
+                            >
+                        {% endif %}
+
+                        <span class="painel-pet-tag">
+                            {{ pet.caracteristicas|default:"Disponível para adoção" }}
+                        </span>
+
+                    </div>
+
+                    <div class="painel-pet-info">
+
+                        <div class="painel-pet-title">
+                            <h3>{{ pet.nome }}</h3>
+                            <span>{{ pet.get_especie_display }}</span>
+                        </div>
+
+                        <p>
+                            {{ pet.raca|default:"Raça não informada" }}
+
+                            {% if pet.idade %}
+                                · {{ pet.idade }} ano{{ pet.idade|pluralize }}
+                            {% endif %}
+                        </p>
+
+                        <p>{{ pet.instituicao.nome }}</p>
+
+                        <a
+                            href="{% url 'perfil_animal' pet.id %}"
+                            class="painel-pet-link"
+                        >
+                            Conhecer pet
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <p>Nenhum animal disponível para adoção no momento.</p>
+
+            {% endfor %}
+
+        </div>
+
+        <p class="painel-empty" id="painel-no-pets" hidden>
+            Nenhum animal corresponde a esse filtro.
+        </p>
+
+    </section>
+
+    <!-- ONGs em destaque -->
+    <section class="painel-ongs">
+
+        <div>
+            <span class="painel-eyebrow">JUNTOS PELA ADOÇÃO</span>
+
+            <h2>ONGs em destaque</h2>
+
+            <p>
+                Conheça as instituições que cuidam dos animais e ajudam
+                cada um a encontrar uma família.
+            </p>
+        </div>
+
+        <a href="{% url 'pesquisa_instituicoes' %}">
+            Ver ONGs <span>→</span>
+        </a>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'core/js/pagina_principal.js' %}" defer></script>
+{% endblock %}

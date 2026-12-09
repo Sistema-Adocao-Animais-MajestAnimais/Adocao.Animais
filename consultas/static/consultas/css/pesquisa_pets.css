@@ -1,0 +1,111 @@
+/* =========================================
+   CARDS DE ANIMAIS
+   MajestAnimais
+
+   O layout geral é compartilhado com
+   pesquisa_instituicoes.css.
+========================================= */
+
+/* Card de animal */
+.ngo-search-page .pet-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    min-height: 110px;
+    padding: 20px;
+    color: inherit;
+    background: var(--ngo-white);
+    border: 1px solid var(--ngo-border);
+    border-radius: 14px;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.ngo-search-page .pet-card:hover {
+    transform: translateY(-3px);
+    border-color: #b7d2c0;
+    box-shadow: 0 9px 22px rgba(34, 65, 46, 0.09);
+}
+
+/* Imagem do animal */
+.ngo-search-page .pet-card .result-photo {
+    flex-shrink: 0;
+    width: 66px;
+    height: 66px;
+    overflow: hidden;
+    background: var(--ngo-green-light);
+    border-radius: 14px;
+}
+
+.ngo-search-page .pet-card .result-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Informações do animal */
+.ngo-search-page .pet-card .result-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.ngo-search-page .pet-card .result-info h3 {
+    margin: 0 0 7px;
+    color: var(--ngo-text);
+    font-size: 1.05rem;
+    overflow-wrap: anywhere;
+}
+
+.ngo-search-page .pet-card .animal-meta {
+    margin: 5px 0;
+    color: var(--ngo-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.ngo-search-page .pet-card .result-organization {
+    margin: 5px 0;
+    color: var(--ngo-muted);
+    font-size: 0.9rem;
+}
+
+/* Seta de acesso ao perfil */
+.ngo-search-page .pet-card .result-arrow {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 28px;
+    color: var(--ngo-green);
+    font-size: 1.7rem;
+    text-decoration: none;
+}
+
+/* Foco acessível */
+.ngo-search-page .pet-card:focus-within {
+    outline: 3px solid #8bbba0;
+    outline-offset: 3px;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .ngo-search-page .pet-card {
+        gap: 12px;
+        min-height: 90px;
+        padding: 14px;
+    }
+
+    .ngo-search-page .pet-card .result-photo {
+        width: 54px;
+        height: 54px;
+    }
+}
+
+@media (max-width: 380px) {
+    .ngo-search-page .pet-card {
+        align-items: flex-start;
+    }
+}

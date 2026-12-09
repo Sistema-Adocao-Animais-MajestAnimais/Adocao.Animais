@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Notificações | MajestAnimais{% endblock %}
+{% block body_class %}notifications-page{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'agendamentos/css/notificacoes.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="notifications-container">
+
+    <header class="notifications-heading">
+        <div class="notifications-heading-text">
+            <span class="notifications-eyebrow">SUA CONTA</span>
+            <h1>Notificações</h1>
+            <p>
+                Acompanhe atualizações sobre seus agendamentos,
+                mensagens e animais.
+            </p>
+        </div>
+
+        <div class="notifications-heading-actions">
+            <span class="notifications-count">
+                <span class="count-dot"></span>
+                {{ total }} notificaç{{ total|pluralize:"ão,ões" }}
+            </span>
+
+            <button
+                type="button"
+                class="mark-all-button"
+                id="mark-all-read"
+            >
+                Marcar todas como lidas
+            </button>
+        </div>
+    </header>
+
+    <div class="notifications-layout">
+
+        <!-- Lista de notificações -->
+        <section
+            class="notifications-card"
+            aria-labelledby="notifications-list-title"
+        >
+            <div class="notifications-card-header">
+                <div>
+                    <h2 id="notifications-list-title">
+                        Todas as notificações
+                    </h2>
+                    <p>Fique por dentro das novidades da sua conta.</p>
+                </div>
+
+                <span class="notifications-total">
+                    {{ total|stringformat:"02d" }}
+                </span>
+            </div>
+
+            <div class="notifications-list" id="notifications-list">
+
+                {% for notificacao in notificacoes %}
+                <article
+                    class="notification-item{% if not notificacao.lida %} unread{% endif %}"
+                    data-notification="{{ notificacao.categoria }}"
+                >
+                    <!-- Ícone conforme a categoria -->
+                    <div
+                        class="notification-icon
+                        {% if notificacao.categoria == 'agendamento' %}
+                            icon-appointment
+                        {% elif notificacao.categoria == 'mensagem' %}
+                            icon-message
+                        {% elif notificacao.categoria == 'animal' %}
+                            icon-animal
+                        {% else %}
+                            icon-welcome
+                        {% endif %}"
+                        aria-hidden="true"
+                    >
+                        {% if notificacao.categoria == 'agendamento' %}
+                        <svg viewBox="0 0 24 24">
+                            <rect x="4" y="5" width="16" height="15" rx="3"/>
+                            <path d="M8 3v4M16 3v4M4 10h16"/>
+                            <path d="m8 14 2.5 2.5L16 12"/>
+                        </svg>
+
+                        {% elif notificacao.categoria == 'mensagem' %}
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-3 2v-5.5a7.5 7.5 0 1 1 16-4Z"/>
+                            <path d="M8 10h8M8 13h5"/>
+                        </svg>
+
+                        {% elif notificacao.categoria == 'animal' %}
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="7" cy="7" r="2"/>
+                            <circle cx="12" cy="4.5" r="2"/>
+                            <circle cx="17" cy="7" r="2"/>
+                            <path d="M12 11c-3.3 0-6 2.7-6 5.5a3 3 0 0 0 3 3c1.2 0 2-.7 3-.7s1.8.7 3 .7a3 3 0 0 0 3-3c0-2.8-2.7-5.5-6-5.5Z"/>
+                        </svg>
+
+                        {% else %}
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3Z"/>
+                            <path d="M9 22h6M9 16h6"/>
+                            <path d="m10 10 1.5 1.5L14 9"/>
+                        </svg>
+                        {% endif %}
+                    </div>
+
+                    <!-- Conteúdo -->
+                    <div class="notification-content">
+                        <div class="notification-title-row">
+                            <h3>{{ notificacao.titulo }}</h3>
+
+                            <time
+                                class="notification-time"
+                                datetime="{{ notificacao.criada_em|date:'c' }}"
+                            >
+                                {{ notificacao.criada_em|timesince }} atrás
+                            </time>
+                        </div>
+
+                        <p>{{ notificacao.descricao }}</p>
+
+                        <div class="notification-bottom">
+                            <span class="notification-category">
+                                {{ notificacao.get_categoria_display }}
+                            </span>
+
+                            {% if notificacao.categoria == 'agendamento' or notificacao.categoria == 'mensagem' or notificacao.categoria == 'animal' %}
+                            <a
+                                class="notification-link"
+                                {% if notificacao.categoria == 'agendamento' %}
+                                    href="{% url 'agendamentos' %}"
+                                {% elif notificacao.categoria == 'mensagem' %}
+                                    href="{% url 'mensagens' %}"
+                                {% elif notificacao.categoria == 'animal' %}
+                                    href="{% url 'pesquisa_pets' %}"
+                                {% endif %}
+                            >
+                                {% if notificacao.categoria == 'agendamento' %}
+                                    Ver agendamento
+                                {% elif notificacao.categoria == 'mensagem' %}
+                                    Abrir conversa
+                                {% elif notificacao.categoria == 'animal' %}
+                                    Conhecer animais
+                                {% endif %}
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="m9 18 6-6-6-6"/>
+                                </svg>
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    {% if not notificacao.lida %}
+                    <span
+                        class="unread-indicator"
+                        aria-label="Não lida"
+                    ></span>
+                    {% endif %}
+                </article>
+
+                {% empty %}
+                <p class="empty-state">
+                    Você ainda não possui notificações.
+                </p>
+                {% endfor %}
+
+            </div>
+        </section>
+
+        <!-- Painel lateral -->
+        <aside class="notifications-sidebar">
+
+            <section class="notification-info-card">
+                <div class="info-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3a9 9 0 1 0 9 9"/>
+                        <path d="M12 7v5l3 2"/>
+                    </svg>
+                </div>
+
+                <h2>Não perca nenhuma novidade</h2>
+                <p>
+                    Consulte suas notificações para acompanhar
+                    os agendamentos, as mensagens recebidas e
+                    os novos animais disponíveis para adoção.
+                </p>
+            </section>
+
+            <section class="notification-summary-card">
+                <h2>Resumo</h2>
+
+                <div class="summary-row">
+                    <span class="summary-label">Total de notificações</span>
+                    <strong id="summary-total">{{ total }}</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span class="summary-label">Não lidas</span>
+                    <strong id="summary-unread">{{ nao_lidas }}</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span class="summary-label">Lidas</span>
+                    <strong id="summary-read">{{ lidas }}</strong>
+                </div>
+            </section>
+
+        </aside>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'agendamentos/js/notificacoes.js' %}" defer></script>
+{% endblock %}

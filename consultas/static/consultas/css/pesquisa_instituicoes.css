@@ -1,0 +1,429 @@
+/* =========================================
+   PESQUISA DE INSTITUIÇÕES
+   MajestAnimais
+========================================= */
+
+.ngo-search-page {
+    --ngo-green: #34785b;
+    --ngo-green-dark: #245a43;
+    --ngo-green-light: #eaf4ed;
+    --ngo-text: #26352d;
+    --ngo-muted: #718078;
+    --ngo-border: #e4ebe6;
+    --ngo-background: #f5f8f5;
+    --ngo-white: #ffffff;
+}
+
+/* Acessibilidade */
+.ngo-search-page .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Estrutura principal */
+.ngo-search-page .search-page-shell {
+    width: min(1180px, calc(100% - 40px));
+    margin: 40px auto;
+}
+
+/* Cabeçalho */
+.ngo-search-page .search-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.ngo-search-page .search-eyebrow {
+    color: var(--ngo-green);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.ngo-search-page .search-heading h1 {
+    margin: 8px 0;
+    color: var(--ngo-text);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.ngo-search-page .search-heading p {
+    margin: 0;
+    color: var(--ngo-muted);
+    line-height: 1.6;
+}
+
+.ngo-search-page .paw-decoration {
+    font-size: 3rem;
+}
+
+/* Painel */
+.ngo-search-page .search-panel {
+    padding: 28px;
+    background: var(--ngo-white);
+    border: 1px solid var(--ngo-border);
+    border-radius: 18px;
+    box-shadow: 0 8px 28px rgba(34, 65, 46, 0.06);
+}
+
+/* Barra de pesquisa */
+.ngo-search-page .search-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.ngo-search-page .back-link {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    color: var(--ngo-green-dark);
+    background: var(--ngo-green-light);
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 1.5rem;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.ngo-search-page .back-link:hover {
+    background: #d9eadf;
+    transform: translateX(-2px);
+}
+
+.ngo-search-page .search-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+    padding: 6px 8px 6px 16px;
+    border: 1px solid var(--ngo-border);
+    border-radius: 12px;
+    background: #fbfdfb;
+}
+
+.ngo-search-page .search-icon {
+    color: var(--ngo-muted);
+    font-size: 1.5rem;
+}
+
+.ngo-search-page .search-input-wrap input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 0;
+    border: none;
+    outline: none;
+    color: var(--ngo-text);
+    background: transparent;
+    font: inherit;
+}
+
+.ngo-search-page .search-input-wrap:focus-within {
+    border-color: var(--ngo-green);
+    box-shadow: 0 0 0 3px rgba(52, 120, 91, 0.12);
+}
+
+.ngo-search-page .search-input-wrap button[type="submit"] {
+    padding: 11px 20px;
+    color: white;
+    background: var(--ngo-green);
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.ngo-search-page .search-input-wrap button[type="submit"]:hover {
+    background: var(--ngo-green-dark);
+}
+
+.ngo-search-page .clear-search {
+    padding: 5px 9px;
+    color: var(--ngo-muted);
+    background: transparent;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+
+.ngo-search-page .clear-search[hidden] {
+    display: none;
+}
+
+/* Navegação */
+.ngo-search-page .search-tabs {
+    display: flex;
+    gap: 26px;
+    margin: 28px 0;
+    border-bottom: 1px solid var(--ngo-border);
+}
+
+.ngo-search-page .search-tab {
+    padding: 0 4px 13px;
+    color: var(--ngo-muted);
+    text-decoration: none;
+    font-weight: 700;
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.ngo-search-page .search-tab:hover,
+.ngo-search-page .search-tab.is-active {
+    color: var(--ngo-green);
+}
+
+.ngo-search-page .search-tab.is-active {
+    border-bottom-color: var(--ngo-green);
+}
+
+/* Cabeçalho dos resultados */
+.ngo-search-page .results-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.ngo-search-page .results-heading h2 {
+    margin: 0 0 6px;
+    color: var(--ngo-text);
+    font-size: 1.25rem;
+}
+
+.ngo-search-page .results-count,
+.ngo-search-page .results-caption {
+    color: var(--ngo-muted);
+    font-size: 0.9rem;
+}
+
+.ngo-search-page .results-caption {
+    text-align: right;
+}
+
+/* Grade de instituições */
+.ngo-search-page .results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.ngo-search-page .ngo-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    padding: 20px;
+    color: inherit;
+    background: var(--ngo-white);
+    border: 1px solid var(--ngo-border);
+    border-radius: 14px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.ngo-search-page .ngo-card:hover {
+    transform: translateY(-3px);
+    border-color: #b7d2c0;
+    box-shadow: 0 9px 22px rgba(34, 65, 46, 0.09);
+}
+
+.ngo-search-page .ngo-card:focus-visible,
+.ngo-search-page .back-link:focus-visible,
+.ngo-search-page .search-tab:focus-visible,
+.ngo-search-page .search-input-wrap button:focus-visible {
+    outline: 3px solid #8bbba0;
+    outline-offset: 3px;
+}
+
+/* Logo */
+.ngo-search-page .ngo-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 66px;
+    height: 66px;
+    overflow: hidden;
+    color: var(--ngo-green);
+    background: var(--ngo-green-light);
+    border-radius: 14px;
+    font-size: 1.8rem;
+}
+
+.ngo-search-page .ngo-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Informações */
+.ngo-search-page .result-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.ngo-search-page .result-info h3 {
+    margin: 0 0 7px;
+    color: var(--ngo-text);
+    font-size: 1.05rem;
+    overflow-wrap: anywhere;
+}
+
+.ngo-search-page .result-organization {
+    margin: 8px 0;
+    color: var(--ngo-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.ngo-search-page .result-location {
+    margin: 8px 0 0;
+    color: var(--ngo-green-dark);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.ngo-search-page .verified {
+    display: inline-block;
+    padding: 4px 8px;
+    color: var(--ngo-green-dark);
+    background: var(--ngo-green-light);
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.ngo-search-page .result-arrow {
+    flex-shrink: 0;
+    color: var(--ngo-green);
+    font-size: 1.7rem;
+}
+
+/* Estado vazio */
+.ngo-search-page .empty-results {
+    grid-column: 1 / -1;
+    padding: 35px 20px;
+    color: var(--ngo-muted);
+    background: var(--ngo-background);
+    border: 1px dashed #cbd9ce;
+    border-radius: 12px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.ngo-search-page [hidden] {
+    display: none !important;
+}
+
+/* Responsividade */
+@media (max-width: 850px) {
+    .ngo-search-page .results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ngo-search-page .search-panel {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 600px) {
+    .ngo-search-page .search-page-shell {
+        width: calc(100% - 24px);
+        margin: 24px auto;
+    }
+
+    .ngo-search-page .search-heading {
+        margin-bottom: 20px;
+    }
+
+    .ngo-search-page .paw-decoration {
+        font-size: 2rem;
+    }
+
+    .ngo-search-page .search-panel {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .ngo-search-page .search-toolbar {
+        gap: 9px;
+    }
+
+    .ngo-search-page .search-input-wrap {
+        gap: 7px;
+        padding-left: 10px;
+    }
+
+    .ngo-search-page .search-input-wrap button[type="submit"] {
+        padding: 10px 12px;
+        font-size: 0.85rem;
+    }
+
+    .ngo-search-page .search-input-wrap input {
+        font-size: 0.88rem;
+    }
+
+    .ngo-search-page .results-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ngo-search-page .results-caption {
+        text-align: left;
+    }
+
+    .ngo-search-page .ngo-card {
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .ngo-search-page .ngo-avatar {
+        width: 54px;
+        height: 54px;
+    }
+}
+
+@media (max-width: 380px) {
+    .ngo-search-page .search-input-wrap {
+        flex-wrap: wrap;
+    }
+
+    .ngo-search-page .search-input-wrap input {
+        width: 100%;
+    }
+
+    .ngo-search-page .search-input-wrap button[type="submit"] {
+        flex: 1;
+    }
+
+    .ngo-search-page .ngo-card {
+        align-items: flex-start;
+    }
+
+    .ngo-search-page .result-arrow {
+        font-size: 1.3rem;
+    }
+}
+
+/* Respeita preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+    .ngo-search-page *,
+    .ngo-search-page *::before,
+    .ngo-search-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

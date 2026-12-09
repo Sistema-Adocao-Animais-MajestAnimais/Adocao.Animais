@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Pesquisa de Animais | MajestAnimais{% endblock %}
+
+{% block body_class %}search-page ngo-search-page{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'consultas/css/pesquisa_instituicoes.css' %}">
+<link rel="stylesheet" href="{% static 'consultas/css/pesquisa_pets.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="search-page-shell" aria-labelledby="search-title">
+
+    <!-- Cabeçalho da página -->
+    <header class="search-heading">
+        <div>
+            <span class="search-eyebrow">ENCONTRE SEU COMPANHEIRO</span>
+
+            <h1 id="search-title">Pesquisa de Animais</h1>
+
+            <p>
+                Conheça animais que estão esperando por um lar cheio de amor.
+            </p>
+        </div>
+
+        <span class="paw-decoration" aria-hidden="true">🐾</span>
+    </header>
+
+    <!-- Painel de pesquisa -->
+    <div class="search-panel">
+
+        <div class="search-toolbar">
+
+            <a class="back-link"
+               href="{% url 'pagina_principal' %}"
+               aria-label="Voltar para a página inicial"
+               title="Voltar">
+                <span aria-hidden="true">←</span>
+            </a>
+
+            <!-- Formulário -->
+            <form class="search-input-wrap"
+                  method="get"
+                  action="{% url 'pesquisa_pets' %}"
+                  role="search">
+
+                <label for="pet-search" class="sr-only">
+                    Pesquisar animais
+                </label>
+
+                <span class="search-icon" aria-hidden="true">⌕</span>
+
+                <input
+                    id="pet-search"
+                    name="q"
+                    type="search"
+                    value="{{ termo|default:'' }}"
+                    placeholder="Pesquisar por nome, espécie ou localização..."
+                    autocomplete="off"
+                    aria-describedby="search-help"
+                >
+
+                <button
+                    id="pet-clear"
+                    class="clear-search"
+                    type="button"
+                    aria-label="Limpar pesquisa"
+                    title="Limpar pesquisa"
+                    hidden>
+                    ×
+                </button>
+
+                <button type="submit" aria-label="Pesquisar animais">
+                    Pesquisar
+                </button>
+
+            </form>
+        </div>
+
+        <p id="search-help" class="sr-only">
+            Digite para filtrar os animais exibidos nesta página.
+        </p>
+
+        <!-- Navegação entre pesquisas -->
+        <nav class="search-tabs" aria-label="Tipo de pesquisa">
+
+            <a class="search-tab is-active"
+               href="{% url 'pesquisa_pets' %}"
+               aria-current="page">
+                Animais
+            </a>
+
+            <a class="search-tab"
+               href="{% url 'pesquisa_instituicoes' %}">
+                ONGs
+            </a>
+
+        </nav>
+
+        <!-- Cabeçalho dos resultados -->
+        <div class="results-heading">
+
+            <div>
+                <h2>Animais encontrados</h2>
+
+                <span class="results-count" id="animals-count">
+                    {{ pets|length }}
+                    resultado{{ pets|length|pluralize }}
+                </span>
+            </div>
+
+            <span class="results-caption">
+                Encontre uma nova amizade
+            </span>
+
+        </div>
+
+        <!-- Lista de animais -->
+        <div class="results-grid" id="animals-results">
+
+            {% for pet in pets %}
+
+                <article class="result-card pet-card"
+                         data-search="{{ pet.nome }} {{ pet.get_especie_display }} {{ pet.caracteristicas }} {{ pet.instituicao.nome }} {{ pet.instituicao.cidade }}">
+
+                    <!-- Foto do animal -->
+                    <div class="result-photo">
+
+                        {% if pet.imagem %}
+                            <img
+                                src="{{ pet.imagem.url }}"
+                                alt="Foto de {{ pet.nome }}"
+                                loading="lazy"
+                            >
+                        {% else %}
+                            <img
+                                src="{% static 'core/img/pet-placeholder.png' %}"
+                                alt="Imagem não disponível para {{ pet.nome }}"
+                                loading="lazy"
+                            >
+                        {% endif %}
+
+                    </div>
+
+                    <!-- Informações -->
+                    <div class="result-info">
+
+                        <h3>{{ pet.nome }}</h3>
+
+                        <p class="animal-meta">
+                            {{ pet.get_especie_display }}
+                        </p>
+
+                        <p class="result-organization">
+                            {{ pet.instituicao.nome }}
+                        </p>
+
+                        {% if pet.instituicao.cidade %}
+                            <p class="result-location">
+                                {{ pet.instituicao.cidade }}
+                            </p>
+                        {% endif %}
+
+                    </div>
+
+                    <!-- Acesso ao perfil -->
+                    <a class="result-arrow"
+                       href="{% url 'perfil_animal' pet.id %}"
+                       aria-label="Ver detalhes de {{ pet.nome }}"
+                       title="Conhecer {{ pet.nome }}">
+                        ›
+                    </a>
+
+                </article>
+
+            {% empty %}
+
+                <p class="empty-results">
+                    Nenhum animal disponível foi encontrado.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Mensagem para pesquisa sem correspondência -->
+        <p class="empty-results"
+           id="animals-empty"
+           role="status"
+           aria-live="polite"
+           hidden>
+            Nenhum animal encontrado.
+            Tente outro nome, espécie ou localização.
+        </p>
+
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'consultas/js/pesquisa_pets.js' %}" defer></script>
+{% endblock %}

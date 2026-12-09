@@ -1,0 +1,222 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ animal.nome }} | MajestAnimais{% endblock %}
+
+{% block body_class %}animal-detail-page{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'consultas/css/animal.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="animal-detail">
+
+    <!-- NAVEGAÇÃO ESTRUTURAL -->
+    <nav class="breadcrumb" aria-label="Navegação estrutural">
+        <a href="{% url 'pagina_principal' %}">Início</a>
+
+        <span aria-hidden="true">/</span>
+
+        <a href="{% url 'pesquisa_pets' %}">Encontrar animais</a>
+
+        <span aria-hidden="true">/</span>
+
+        <span aria-current="page">{{ animal.nome }}</span>
+    </nav>
+
+    <div class="animal-layout">
+
+        <!-- FOTO DO ANIMAL -->
+        <section class="animal-gallery" aria-label="Foto do animal">
+            <div class="gallery-main">
+
+                {% if animal.imagem %}
+                    <img
+                        id="main-animal-image"
+                        src="{{ animal.imagem.url }}"
+                        alt="Foto de {{ animal.nome }}"
+                        decoding="async"
+                    >
+                {% else %}
+                    <img
+                        id="main-animal-image"
+                        src="{% static 'core/img/pet-placeholder.png' %}"
+                        alt="Imagem não cadastrada para {{ animal.nome }}"
+                        decoding="async"
+                    >
+                {% endif %}
+
+            </div>
+
+            <p class="gallery-hint">
+                Conheça mais sobre este animal!
+            </p>
+        </section>
+
+        <!-- INFORMAÇÕES DO ANIMAL -->
+        <section
+            class="animal-information"
+            aria-labelledby="animal-name"
+        >
+
+            <!-- INSTITUIÇÃO RESPONSÁVEL -->
+            <div class="animal-topline">
+                <div class="organization">
+
+                    <div class="organization-mark" aria-hidden="true">
+                        🐾
+                    </div>
+
+                    <div>
+                        <strong>{{ animal.instituicao.nome }}</strong>
+                        <span>{{ animal.instituicao.cidade }}</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- NOME DO ANIMAL -->
+            <div class="animal-title-row">
+                <div>
+                    <p class="eyebrow">
+                        Conheça quem está esperando por você
+                    </p>
+
+                    <h1 id="animal-name">{{ animal.nome }}</h1>
+                </div>
+            </div>
+
+            <!-- INFORMAÇÕES BÁSICAS -->
+            <div class="quick-facts" aria-label="Informações básicas">
+
+                <span>
+                    <span aria-hidden="true">🐾</span>
+                    {{ animal.get_especie_display }}
+                </span>
+
+                <span>
+                    {% if animal.idade != None %}
+                        {{ animal.idade }} ano{{ animal.idade|pluralize }}
+                    {% else %}
+                        Idade não informada
+                    {% endif %}
+                </span>
+
+                <span>
+                    {{ animal.raca|default:"Raça não informada" }}
+                </span>
+
+            </div>
+
+            <!-- LOCALIZAÇÃO -->
+            <p class="location-line">
+                <span aria-hidden="true">⌖</span>
+                {{ animal.instituicao.cidade }}
+            </p>
+
+            <!-- CARACTERÍSTICAS -->
+            <section
+                class="detail-section"
+                aria-labelledby="animal-characteristics"
+            >
+                <h2 id="animal-characteristics">Características</h2>
+
+                {% if animal.caracteristicas %}
+                    <p>{{ animal.caracteristicas|linebreaksbr }}</p>
+                {% else %}
+                    <p>
+                        As características deste animal ainda não foram informadas.
+                    </p>
+                {% endif %}
+            </section>
+
+            <!-- DESCRIÇÃO -->
+            <section
+                class="detail-section"
+                aria-labelledby="animal-description"
+            >
+                <h2 id="animal-description">
+                    <span aria-hidden="true">▤</span>
+                    Sobre o animal
+                </h2>
+
+                {% if animal.descricao %}
+                    <p>{{ animal.descricao|linebreaksbr }}</p>
+                {% else %}
+                    <p>
+                        A instituição ainda não adicionou uma descrição para este animal.
+                    </p>
+                {% endif %}
+            </section>
+
+            <!-- SITUAÇÃO DE ADOÇÃO -->
+            <section
+                class="detail-section"
+                aria-labelledby="animal-situation"
+            >
+                <h2 id="animal-situation">
+                    <span aria-hidden="true">♡</span>
+                    Situação
+                </h2>
+
+                <p>{{ animal.get_situacao_display }}</p>
+            </section>
+
+            <!-- AÇÕES -->
+            <div class="animal-actions">
+
+                {% if animal.situacao == 'disponivel' %}
+
+                    <a
+                        class="primary-button"
+                        href="{% url 'agendar_visita' animal.id %}"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                        >
+                            <rect
+                                x="3"
+                                y="5"
+                                width="18"
+                                height="16"
+                                rx="2"
+                            />
+                            <path d="M16 3v4M8 3v4M3 10h18M8 14h3"/>
+                        </svg>
+
+                        Agendar visita
+                    </a>
+
+                {% else %}
+
+                    <p class="adoption-unavailable">
+                        Este animal não está disponível para adoção no momento.
+                    </p>
+
+                {% endif %}
+
+                <a
+                    class="outline-button"
+                    href="{% url 'pesquisa_pets' %}"
+                >
+                    Voltar aos animais
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'consultas/js/animal.js' %}" defer></script>
+{% endblock %}
