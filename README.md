@@ -44,7 +44,12 @@ Promover a adoção responsável por meio da tecnologia, aproximando animais que
 * **Comunicação e Notificações:** Sistema de mensagens e avisos do sistema.
 
 ## Demonstração da Aplicação
-Apresentação visual das interfaces principais, incluindo página inicial, login, perfis e sistema de agendamentos.
+
+Nesta seção são apresentadas capturas de tela das principais interfaces do MajestAnimais, incluindo:
+- **Página principal e Login:** `prints/pagina-principal.png`, `prints/login.png`
+- **Cadastros e Perfis:** `prints/cadastro_usuario.png`, `prints/cadastro_instituicao.png`, `prints/perfil-animal_3.png`, `prints/perfil_ong_4.png`, `prints/perfil_usuario.png`
+- **Buscas e Agendamentos:** `prints/pesquisa_pets.png`, `prints/pesquisa_instituicoes.png`, `prints/agendar-visita_3.png`, `prints/agendamentos.png`
+- **Interação e Alertas:** `prints/mensagens__ong=4.png`, `prints/notificacoes.png`
 
 ## Tecnologias Utilizadas
 Python, Django, HTML5, CSS3, SQLite, JavaScript, Git e GitHub.
