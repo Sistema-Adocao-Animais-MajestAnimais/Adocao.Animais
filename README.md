@@ -150,7 +150,8 @@ Siga as etapas abaixo para obter e configurar o projeto em sua máquina.
 Abra o terminal e execute:
 
 ```bash
-git clone https://github.com/guilherme-elias-39/Projeto-sistema-de-adocao---PI.git
+git clone https://github.com
+/guilherme-elias-39/cd Adocao.Animais.git
 
 
 ---
@@ -175,7 +176,9 @@ Siga as etapas abaixo para obter e configurar o projeto em sua máquina.
 Abra o terminal e execute o comando:
 
 ```bash
-git clone https://github.com/guilherme-elias-39/Projeto-sistema-de-adocao---PI.git
+git clone https://github.com
+cd Adocao.Animais
+python -m venv venv
 ```
 
 ### 2. Entrar na pasta do projeto
