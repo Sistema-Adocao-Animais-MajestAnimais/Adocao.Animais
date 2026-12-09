@@ -58,9 +58,8 @@ Python, Django, HTML5, CSS3, SQLite, JavaScript, Git e GitHub.
 ## Instalação e Configuração
 
 ```bash
-git clone https://github.com
-cd Adocao.Animais
-python -m venv venv
+git clone https://github.com/Sistema-Adocao-Animais-MajestAnimais/Adocao.Animais.git
+
 ```
 No Windows (PowerShell):
 ```powershell
