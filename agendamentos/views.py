@@ -101,7 +101,10 @@ def agendamentos(request):
         }
     )
 
-@login_required
+
+
+@login_required(login_url='login')
+
 def notificacoes(request):
 
     notificacoes = Notificacao.objects.filter(usuario=request.user) #Consulta o model Notificacao e as notificações do usuário conectado.
